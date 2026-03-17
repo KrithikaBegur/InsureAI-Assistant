@@ -1,0 +1,5 @@
+vectorstore/
+policy.pdf
+__pycache__/
+*.pyc
+.env
