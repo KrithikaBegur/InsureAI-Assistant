@@ -3,7 +3,7 @@ import os
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 # Your FREE Gemini API key
-os.environ["GOOGLE_API_KEY"] = "AIzaSyCjfI_BI0xcFjKOKeg1nAXrlOhWBJBAaOo"
+
 
 # Step 1 - Connect to vectorstore
 print("Loading insurance policy database...")
