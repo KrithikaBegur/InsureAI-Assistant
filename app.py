@@ -239,7 +239,7 @@ st.markdown("""
 # ── Sidebar ─────────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("### ⚙️ Settings")
-    api_key = st.secrets["GROQ_API_KEY"]
+    api_key = st.text_input("Groq API Key", type="password", placeholder="Paste your Groq key here...")
     st.markdown("---")
     st.markdown("### 📋 About")
     st.markdown("""
@@ -262,8 +262,24 @@ if "messages" not in st.session_state:
 # ── Load vectorstore ────────────────────────────────────────────────────────────
 @st.cache_resource
 def load_vectorstore():
+    from langchain_community.document_loaders import PyPDFLoader
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
     client = chromadb.PersistentClient(path="./vectorstore")
-    collection = client.get_collection("insurance_policy")
+    try:
+        collection = client.get_collection("insurance_policy")
+    except:
+        with st.spinner("Building database for first time... please wait!"):
+            loader = PyPDFLoader("policy.pdf")
+            pages = loader.load()
+            splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+            chunks = splitter.split_documents(pages)
+            collection = client.get_or_create_collection("insurance_policy")
+            for i, chunk in enumerate(chunks):
+                collection.add(
+                    documents=[chunk.page_content],
+                    metadatas=[chunk.metadata],
+                    ids=[f"chunk_{i}"]
+                )
     return collection
 
 # ── RAG function ────────────────────────────────────────────────────────────────
