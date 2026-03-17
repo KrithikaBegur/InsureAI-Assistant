@@ -239,7 +239,7 @@ st.markdown("""
 # ── Sidebar ─────────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("### ⚙️ Settings")
-    api_key = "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"
+    api_key = st.secrets["GROQ_API_KEY"]
     st.markdown("---")
     st.markdown("### 📋 About")
     st.markdown("""
